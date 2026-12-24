@@ -4,116 +4,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--desk:light-dark(#f7f7f5,#121212);--ink:light-dark(#37352f,#e6e6e4);--soft:light-dark(#6f6e69,#a3a29e);--line:light-dark(#e9e9e7,#2f2f2f);--field:light-dark(#f4f4f2,#252525);--blue:light-dark(#1f76cf,#2a7fd6);--err:light-dark(#b3362f,#ff8d85)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#131313);--card:light-dark(#fff,#1e1e1e);--ink:light-dark(#141414,#f1f1f1);--soft:light-dark(#6a6a6a,#a5a5a5);--faint:light-dark(#b0b0b0,#666);--line:light-dark(#e3e3e3,#303030);--field:light-dark(#ececec,#2b2b2b);--blue:var(--ink);--pink:light-dark(#ffd3d6,#6b2a31);--err:light-dark(#b3362f,#ff8d85)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.app{max-width:430px;min-height:100vh;margin:0 auto;padding:28px 18px 48px;background:var(--bg);overflow:clip}
-@media(min-width:480px){.app{border-inline:1px solid var(--line)}}
-h1,h2,p{margin:0}h2{font-size:20px;font-weight:600;line-height:1.3}.num{font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.app{max-width:430px;min-height:100vh;margin:0 auto;padding:20px 18px 48px;overflow:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.25}h2{font-size:20px}
+.num{font-weight:600;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lbl{color:var(--soft);font-size:15px}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:6px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.main{background:var(--blue);color:#fff;padding:8px 14px;font-weight:500}
-.quiet{padding:8px 12px;color:var(--soft)}.quiet:hover{background:var(--field)}
-.ico{display:grid;place-items:center;border-radius:6px;aspect-ratio:1;overflow:hidden;flex:none;background:color-mix(in srgb,var(--c) 17%,var(--bg));color:color-mix(in srgb,var(--c) 65%,var(--ink))}
-.ico svg{width:64%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ico:has(img){box-shadow:0 0 0 1px var(--line)}
+button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:99px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.main{background:var(--ink);color:var(--card);padding:8px 18px;font-weight:500;font-size:15px}
+.quiet{padding:8px 14px;font-size:15px}.quiet:hover{background:var(--field)}
+.pill{background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px #0000000d;padding:8px 16px;font-weight:500;font-size:15px}.pill:hover{background:var(--field)}
+.ico{display:grid;place-items:center;border-radius:26%;aspect-ratio:1;overflow:hidden;flex:none;background:color-mix(in srgb,var(--c) 17%,var(--card));color:color-mix(in srgb,var(--c) 65%,var(--ink));box-shadow:0 2px 6px #0000002e}
+.ico svg{width:60%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ico img{width:100%;height:100%;object-fit:cover}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div class="app">
 
 <style>
-h1{font-size:16px;font-weight:600}
-#total{font-size:46px;margin-top:14px}
-.lbl{color:var(--soft);font-size:15px}
-.month{background:var(--field);border-radius:8px;padding:14px 16px;margin:20px 0 26px}
-.month .num{font-size:28px;margin:2px 0 8px}
-#mSplit{display:flex;flex-wrap:wrap;gap:6px}
-.tag{border-radius:4px;padding:1px 8px;font-size:14px;background:light-dark(#dbeddb,#2b4636);color:light-dark(#1c3829,#d3ecdc)}
-.tag.y{background:light-dark(#fdecc8,#5a4322);color:light-dark(#402c1b,#fbe6c0)}
+#head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+h1{font-size:26px}
+#add::before{content:"+";font-size:20px;line-height:1;margin-right:8px;font-weight:400;vertical-align:-1px}
+#tot,#mon,#wal{padding:20px 0;border-bottom:1px solid var(--line)}
+#total{font-size:54px;margin:2px 0 4px}
+#mTotal,#wNow{font-size:30px;margin:2px 0 4px}
+#mSplit{color:var(--soft);font-size:15px}
 </style>
-<header id="head"><h1>Mes abonnements</h1><div class="num" id="total">–</div><p class="lbl" id="totalLbl">Total payé</p></header>
-<section id="mon" class="month" aria-live="polite"><p class="lbl" id="mLbl">Total du mois</p><div class="num" id="mTotal">–</div><p id="mSplit"></p></section>
+<header id="head"><h1>Mes abonnements</h1><button class="main" id="add">Ajouter</button></header>
+<section id="tot"><p class="lbl">Total payé</p><div class="num" id="total">–</div><p class="lbl" id="totalLbl"></p></section>
+<section id="mon" aria-live="polite"><p class="lbl" id="mLbl">Total du mois</p><div class="num" id="mTotal">–</div><p id="mSplit"></p></section>
 
 <style>
-.month{margin-bottom:12px}
-#wal{border:1px solid var(--line);border-radius:8px;padding:8px 16px 14px;margin-bottom:26px}
-.wh{display:flex;align-items:center;justify-content:space-between}.wh button{margin-right:-12px;font-size:14px}
-#wNow{font-size:28px}
-#pAdd{width:100%;margin-top:12px;background:var(--field);font-weight:500}
-#wal details{margin-top:12px;border-top:1px solid var(--line)}#wal summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:15px;color:var(--soft);list-style:none}#wal summary::-webkit-details-marker{display:none}
-#wal summary::after{content:"›";font-size:20px;transform:rotate(90deg)}#wal details[open] summary::after{transform:rotate(-90deg)}
-.dep{display:flex;align-items:center;gap:8px}.dep span{flex:1;overflow-wrap:anywhere;font-size:15px}.dep small{display:block;font-size:14px;color:var(--soft)}.dep b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.dep button{width:44px;margin-right:-12px;padding:0;font-size:20px}
-#wal dl{margin:12px 0 0;border-top:1px solid var(--line)}
-#wal dl div{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
+.wh{display:flex;align-items:center;justify-content:space-between}.wh button{margin-right:-14px}
+#wal{padding-top:10px}
+#wal dl{margin:10px 0 0}
+#wal dl div{display:flex;justify-content:space-between;gap:12px;padding-top:6px}
 #wal dd{margin:0;flex:none;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #wal dt{color:var(--soft);font-size:15px}
 .neg,#wWarn{color:var(--err)}#wWarn{font-size:15px;margin-top:10px}
+#pAdd{width:100%;margin-top:16px}
+#wal summary{min-height:44px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:15px;color:var(--soft);list-style:none}#wal summary::-webkit-details-marker{display:none}
+#wal summary::after{content:"›";font-size:20px;transform:rotate(90deg)}#wal details[open] summary::after{transform:rotate(-90deg)}
+.dep{display:flex;align-items:center;gap:8px}.dep span{flex:1;overflow-wrap:anywhere;font-size:15px}.dep small{display:block;font-size:14px;color:var(--soft)}.dep b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.dep button{width:44px;margin-right:-12px;padding:0;font-size:20px}
 </style>
 <section id="wal"><div class="wh"><p class="lbl">Portefeuille disponible</p><button class="quiet" id="wEdit">Modifier</button></div><div class="num" id="wNow">–</div><p class="lbl" id="wTop"></p>
-<dl><div><dt id="wML">Reste à la fin du mois</dt><dd id="wM">–</dd></div><div><dt id="wYL">Estimation à la fin de l’année</dt><dd id="wY">–</dd></div></dl><p id="wWarn" hidden></p><button id="pAdd" hidden>Ajouter de l’argent</button><details id="pBox" hidden><summary id="pSum"></summary><div id="pList"></div></details></section>
+<dl><div><dt id="wML">Reste à la fin du mois</dt><dd id="wM">–</dd></div><div><dt id="wYL">Estimation à la fin de l’année</dt><dd id="wY">–</dd></div></dl><p id="wWarn" hidden></p><button class="pill" id="pAdd" hidden>Ajouter de l’argent</button><details id="pBox" hidden><summary id="pSum"></summary><div id="pList"></div></details></section>
 
 <style>
-.nav{display:flex;align-items:center;margin-bottom:6px}
-.nav h2{flex:1}.nav h2::first-letter{text-transform:uppercase}
-.nav .sq{width:44px;font-size:22px;padding:0}#today{font-size:14px;padding:8px}
-#page{position:relative;touch-action:pan-y}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:22px}
-.wd{font-size:13px;color:var(--soft);text-align:center;padding:2px 0}
-.day{height:64px;padding:3px;display:flex;flex-direction:column;background:var(--field);border-radius:14px}
-.day.out{background:none}
-.day>span{font-size:13px;width:23px;height:23px;display:grid;place-items:center;font-variant-numeric:tabular-nums;align-self:center}
-.day.out>span{color:var(--soft);opacity:.6}
-.day.now>span{background:#d44c47;color:#fff;border-radius:50%;font-weight:600}
-.pays{flex:1;display:flex;gap:2px}
-.pays button{flex:1;padding:0;min-height:0;display:grid;place-items:center}
-.pays .ico{width:min(100%,32px);border-radius:10px}.pays button{border-radius:10px}
-.row:hover{background:var(--field)}
-#paper{position:absolute;pointer-events:none;z-index:3;max-width:none}
-#leaf{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 45%;pointer-events:none;z-index:2}
-#leaf .s{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
-#leaf .f{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg)}
+#cal{padding-top:40px}
+#page{position:relative;touch-action:pan-y;background:var(--card);border-radius:28px;padding:22px 10px 12px;box-shadow:0 0 0 1px var(--line),0 7px 0 -3px var(--card),0 7px 0 -2px var(--line),0 13px 0 -6px var(--card),0 13px 0 -5px var(--line),0 24px 34px -12px #00000024}
+#rings{position:absolute;z-index:4;top:-11px;left:36px;right:36px;display:flex;justify-content:space-between;pointer-events:none}
+#rings i{width:9px;height:25px;border-radius:5px;background:linear-gradient(90deg,#77787a,#f4f4f5 38%,#b9babd 60%,#6d6e70);box-shadow:0 1px 2px #0005,inset 0 -5px 4px -2px #0007}
+.nav{display:flex;align-items:center;padding:0 2px 0 12px;margin-bottom:6px}
+.nav h2{flex:1;font-size:23px;white-space:nowrap}.nav h2 .yr{color:var(--soft);font-weight:400}
+.nav .sq{width:44px;padding:0;display:grid;place-items:center}.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#today{font-size:14px;padding:8px 10px;color:var(--soft)}
+@media(max-width:859px){.nav h2{font-size:20px}#today{padding:8px 6px}}@media(max-width:389px){.nav{padding-left:6px}.nav h2{font-size:18px}.nav .sq{width:36px}}
+#gw{position:relative}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--card)}
+.wd{font-size:14px;color:var(--soft);text-align:center;padding:6px 0}
+.day{height:60px;display:grid;place-items:center}
+.day>span{font-size:18px;width:38px;height:38px;display:grid;place-items:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em;border-radius:50%}
+.day.out>span{color:var(--faint)}
+.day.now>span{background:var(--pink);font-weight:600}
+.pays{position:relative;display:flex}
+.pays button{padding:0;width:38px;min-height:44px;display:grid;place-items:center;border-radius:12px}
+.pays button+button{margin-left:-20px;padding-top:8px}
+.pays .ico{width:38px;transition:transform .15s}.pays button:hover .ico{transform:translateY(-3px)}
+.bd{position:absolute;right:-9px;bottom:-4px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:var(--card);border:1px solid var(--line);pointer-events:none}
+.bd.due{background:var(--pink);border:1px dashed light-dark(#a3323c,#f0a0a8)}.now .bd{background:var(--pink);border:1.5px solid var(--ink)}
+#paper{position:absolute;pointer-events:none;z-index:5;max-width:none}
+#leaf{position:absolute;inset:0;perspective:1500px;pointer-events:none;z-index:2}
+#leaf .s{position:absolute;left:0;width:100%;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+#leaf .f{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card)}
 #leaf .f::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--k,0)}
-#leaf .b{transform:rotateY(180deg);background:light-dark(#f1f1ee,#242424)}
-#leaf .e>.f{border-radius:0 22px 22px 0}#leaf .e>.b{border-radius:22px 0 0 22px}
-#cast{border-radius:22px;position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:linear-gradient(90deg,#0004,#0000 85%)}
+#leaf .b{transform:rotateX(180deg);background:light-dark(#efede7,#2a2a2a)}
+#cast{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:linear-gradient(#0004,#0000 85%)}
 </style>
-<section id="cal"><div class="nav"><h2 id="mName"></h2><button class="quiet" id="today">Aujourd’hui</button><button class="quiet sq" id="prev" aria-label="Mois précédent">‹</button><button class="quiet sq" id="next" aria-label="Mois suivant">›</button></div><div id="page"><div id="grid" class="grid"></div></div></section>
+<section id="cal"><div id="page"><div id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="nav"><h2 id="mName"></h2><button class="quiet" id="today">Aujourd’hui</button><button class="quiet sq" id="prev" aria-label="Mois précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="quiet sq" id="next" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="gw"><div id="grid" class="grid"></div></div></div></section>
 
 <style>
-.lh{display:flex;align-items:center;justify-content:space-between;margin:30px 0 8px}
-#list{border-top:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
-.row .open{flex:1;display:flex;align-items:center;gap:12px;text-align:start;padding:9px 0}
-.row .ico{width:36px}.row b{display:block;font-weight:500;overflow-wrap:anywhere}.row small{font-size:14px;color:var(--soft)}
-.row .amt{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+#abo{padding-top:40px}
+#list h3{font-size:17px;padding:16px 0 4px}#list h3:first-child{font-size:20px;padding-top:0}
+#list .row+h3{margin-top:14px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px}
+.row .open{flex:1;display:flex;align-items:center;gap:14px;text-align:start;padding:9px 0;border-radius:12px}
+.row .ico{width:40px}.row b{display:block;font-weight:500;letter-spacing:-.015em;overflow-wrap:anywhere;line-height:1.35}.row small{font-size:14px;color:var(--soft);display:block;line-height:1.35}
+.row .open:hover b{text-decoration:underline;text-underline-offset:3px}
+.row .amt{font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row input{width:92px}
-input,select{width:100%;min-height:44px;font-size:16px;border:1px solid light-dark(#d3d2ce,#454545);border-radius:6px;background:var(--bg);padding:8px 10px}
+input,select{width:100%;min-height:44px;font-size:16px;border:1px solid light-dark(#cfcfcf,#484848);border-radius:12px;background:var(--card);padding:8px 12px}
 #msg{padding:14px 0;color:var(--soft);font-size:15px}
 </style>
-<section id="abo"><div class="lh"><h2>Abonnements</h2><button class="main" id="add">Ajouter</button></div><div id="list"></div><p id="msg">Chargement…</p></section>
+<section id="abo"><div id="list"></div><p id="msg">Chargement…</p></section>
 </div>
 
 <style>
-.pays small{display:none}
 @media(min-width:860px){
-body{background:var(--bg)}
-.app{max-width:1280px;padding:32px 36px 48px;border:0;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(290px,27vw,350px);grid-template-rows:auto auto 1fr;grid-template-areas:"head mon wal" "cal cal wal" "cal cal abo";column-gap:28px;align-items:start}
-#head{grid-area:head}#mon{grid-area:mon;margin:0}#wal{grid-area:wal;margin:0}#cal{grid-area:cal;margin-top:22px}#abo{grid-area:abo}
-#total{font-size:clamp(42px,5vw,60px)}
-.nav h2{font-size:24px}
-.day{height:clamp(92px,calc((100vh - 330px)/6),124px);padding:6px}
-.pays button{align-content:center;gap:1px;overflow:hidden}.pays.one button:hover .ico{transform:translateY(-2px)}.pays .ico{transition:transform .15s}
-.pays .ico{width:min(100%,36px)}
-.pays.one small{display:block;max-width:100%;font-size:13px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.pays.one .nm{display:none}
+.app{max-width:1080px;padding:26px 40px 56px;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,33vw,350px);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"head head" "cal tot" "cal mon" "cal wal" "cal abo";column-gap:clamp(36px,6vw,64px);align-items:start}
+#head{grid-area:head;padding-bottom:22px}#tot{grid-area:tot;padding-top:48px}#mon{grid-area:mon}#wal{grid-area:wal}#abo{grid-area:abo;padding-top:24px}
+#cal{grid-area:cal;position:sticky;top:0;padding-top:52px;padding-bottom:40px;z-index:2}
+h1{font-size:30px}
+#page{padding:32px 24px 20px}
+#rings{left:46px;right:46px}
+.nav{margin-bottom:12px}.nav h2{font-size:27px}
+.day{height:68px}.day>span{font-size:20px;width:44px;height:44px}
+.pays button,.pays .ico{width:44px}
 dialog{width:460px}}
-@media(min-width:1180px) and (min-height:760px){.day{height:clamp(108px,calc((100vh - 330px)/6),130px)}.pays.one .nm{display:block}.pays.one .pr{color:var(--soft)}}
 </style>
+
 <style>
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(406px,calc(100vw - 24px));padding:20px;max-height:92vh;overflow:auto}
+dialog{border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);width:min(406px,calc(100vw - 24px));padding:20px;max-height:92vh;overflow:auto}
 dialog::backdrop{background:#0f0f0f80}
 dialog h2{font-size:22px;margin-bottom:14px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -223,33 +228,36 @@ function openWallet(v){const t=now();
 
 const imgs={},pic=src=>imgs[src]??=Object.assign(new Image,{src});
 const glyph=v=>pic('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${getComputedStyle(v).color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v.innerHTML}</svg>`));
-const warm=()=>{for(const e of $('grid').querySelectorAll('.ico img,.ico svg'))e.tagName==='IMG'?pic(e.src):glyph(e)};
+const warm=()=>{document.querySelectorAll('.nav svg').forEach(glyph);for(const e of $('grid').querySelectorAll('.ico img,.ico svg'))e.tagName==='IMG'?pic(e.src):glyph(e)};
 function draw(){
   drawWallet();
   const t=now(),names=subs.filter(s=>price(s,t)==null).map(s=>s.name);
-  $('mName').textContent=new Date(Y,M,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const mn=new Date(Y,M,1).toLocaleDateString('fr-FR',{month:'long'});$('mName').innerHTML=`<span class="mo">${mn[0].toUpperCase()+mn.slice(1)}</span> <span class="yr">${Y}</span>`;
   const by={};let tot=0,done=0;
   for(const s of subs){const d=payDate(s,Y,M);if(!d)continue;(by[d]??=[]).push(s);const c=price(s,d)||0;tot+=c;if(d<=t)done+=c}
   if(loaded){
     const first=subs.map(s=>s.from).sort()[0];
     $('total').textContent=chf(subs.reduce((a,s)=>a+paid(s,t),0));
-    $('totalLbl').textContent='Total payé'+(first?' depuis '+fmt(first,{month:'long',year:'numeric'}):'');
-    $('mLbl').textContent='Total pour '+$('mName').textContent;$('mTotal').textContent=chf(tot);
-    $('mSplit').innerHTML=`<span class="tag">${chf(done)} payés</span><span class="tag y">${chf(tot-done)} à venir</span>`;
+    $('totalLbl').textContent=(first?'Depuis '+fmt(first,{month:'long',year:'numeric'}):'');
+    $('mLbl').textContent='Total pour '+mn+' '+Y;$('mTotal').textContent=chf(tot);
+    $('mSplit').textContent=chf(done)+' payés · '+chf(tot-done)+' à venir';
     $('msg').textContent=!subs.length?'Aucun abonnement pour l’instant. Ajoute le premier pour le voir dans le calendrier.':names.length?'Montant à renseigner : '+names.join(', ')+'. Ils comptent pour 0 CHF en attendant.':'';
   }
   let h=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'].map(x=>`<div class="wd">${x}</div>`).join('');
   const off=(new Date(Y,M,1).getDay()+6)%7,n=new Date(Y,M+1,0).getDate();
-  for(let i=0;i<42;i++){const d=i-off+1;if(d<1||d>n){h+=`<div class="day out" aria-hidden="true"><span>${new Date(Y,M,d).getDate()}</span></div>`;continue}
+  for(let i=0;i<Math.max(5,Math.ceil((off+n)/7))*7;i++){const d=i-off+1;if(d<1||d>n){h+=`<div class="day out" aria-hidden="true"><span>${new Date(Y,M,d).getDate()}</span></div>`;continue}
     const k=iso(Y,M,d),a=by[k]||[];
-    h+=`<div class="day${k===t?' now':''}"><span>${d}</span>${a.length?`<div class="pays${a.length===1?' one':''}">${a.map(s=>{const c=price(s,k),l=c==null?'montant à saisir':chf(c);return`<button data-id="${esc(s.id)}" title="${esc(s.name)}" aria-label="${esc(s.name)}, ${l}, le ${d}">${ico(s)}<small class="nm">${esc(s.name)}</small><small class="pr">${c==null?'':(c/100).toFixed(2)}</small></button>`}).join('')}</div>`:''}</div>`}
+    h+=`<div class="day${k===t?' now':''}">${a.length?`<div class="pays">${a.map(s=>{const c=price(s,k),l=c==null?'montant à saisir':chf(c);return`<button data-id="${esc(s.id)}" title="${esc(s.name)}, ${l}" aria-label="${esc(s.name)}, ${l}, le ${d}">${ico(s)}</button>`}).join('')}<span class="bd${k>t?' due':''}">${d}</span></div>`:`<span>${d}</span>`}</div>`}
   $('grid').innerHTML=h;warm();
   // Liste : on garde la saisie en cours et le focus
   const act=document.activeElement?.id,dr={};document.querySelectorAll('#list input').forEach(e=>dr[e.id]=e.value);
-  $('list').innerHTML=[...subs].sort((a,b)=>a.day-b.day||a.name.localeCompare(b.name)).map(s=>{
+  const row=s=>{
     const c=price(s,t),nx=nextPay(s,t),j=nx&&Math.round((new Date(nx+'T12:00')-new Date(t+'T12:00'))/864e5);
     const w=!nx?'arrêté':j===0?'paiement aujourd’hui':j===1?'prochain demain':'prochain dans '+j+' jours';
-    return`<div class="row"><button class="open" data-id="${esc(s.id)}">${ico(s)}<span><b>${esc(s.name)}</b><small>Le ${+s.day}, ${w}</small></span></button>${c==null?`<input id="q-${esc(s.id)}" data-q="${esc(s.id)}" inputmode="decimal" placeholder="Prix" aria-label="Montant mensuel de ${esc(s.name)}" autocomplete="off">`:`<span class="amt">${chf(c)}</span>`}</div>`}).join('');
+    return`<div class="row"><button class="open" data-id="${esc(s.id)}">${ico(s)}<span><b>${esc(s.name)}</b><small>Le ${+s.day}, ${w}</small></span></button>${c==null?`<input id="q-${esc(s.id)}" data-q="${esc(s.id)}" inputmode="decimal" placeholder="Prix" aria-label="Montant mensuel de ${esc(s.name)}" autocomplete="off">`:`<span class="amt">${chf(c)}</span>`}</div>`};
+  const G=[['À venir',[]],['Plus tôt ce mois-ci',[]],['Autres',[]]],[ty,tm]=t.split('-').map(Number);
+  for(const s of[...subs].sort((a,b)=>a.day-b.day||a.name.localeCompare(b.name))){const d=payDate(s,ty,tm-1);G[!d?2:d>=t?0:1][1].push(s)}
+  $('list').innerHTML=G.filter(g=>g[1].length).map(g=>`<h3>${g[0]}</h3>`+g[1].map(row).join('')).join('');
   for(const i in dr)if($(i))$(i).value=dr[i];
   if(act&&act.startsWith('q-'))$(act)?.focus();
 }
@@ -298,96 +306,103 @@ $('wEdit').onclick=()=>{if(loaded)openWallet()};$('wCancel').onclick=()=>$('wdlg
 $('wf').onsubmit=async e=>{e.preventDefault();const v=$('wBal').value.trim(),n=v[0]==='-',b=parse(n?v.slice(1):v),a=parse($('wAmt').value.trim()||'0');
   $('werr').textContent=b==null||a==null?'Le montant doit ressembler à 69.60.':'';if(b==null||a==null)return;
   if(await save('_wallet',{base:n?-b:b,at:now(),ts:Date.now(),weekly:a,wd:+$('wDay').value}))$('wdlg').close()};
-// Page tournée : la feuille est découpée en bandes verticales emboîtées, ce qui la fait se courber
+// Page tournée : la feuille est découpée en bandes horizontales emboîtées, ce qui la fait se courber
 let stop=null;
 function turnStrips(dir,upd){
   stop?.();
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return upd();
-  const g=$('grid'),before=g.innerHTML;upd();const after=g.innerHTML,N=9,W=g.offsetWidth,w=W/N;
+  const g=$('grid'),before=g.innerHTML;upd();const after=g.innerHTML,N=9,W=g.offsetWidth,w=g.offsetHeight/N;
   const leaf=document.createElement('div'),cast=document.createElement('div'),st=[];
   leaf.id='leaf';cast.id='cast';leaf.inert=true;let p=leaf;
-  for(let i=0;i<N;i++){const s=document.createElement('div');s.className=i===N-1?'s e':'s';s.style.cssText=`left:${i?w:0}px;width:${w+.6}px`;
-    s.innerHTML=`<div class="f"><div class="grid" style="width:${W}px;margin-left:${-i*w}px">${dir>0?before:after}</div></div><div class="f b"></div>`;p.append(s);st.push(s);p=s}
+  for(let i=0;i<N;i++){const s=document.createElement('div');s.className='s';s.style.cssText=`top:${i?w:0}px;height:${w+.6}px`;
+    s.innerHTML=`<div class="f"><div class="grid" style="width:${W}px;margin-top:${-i*w}px">${dir>0?before:after}</div></div><div class="f b"></div>`;p.append(s);st.push(s);p=s}
   if(dir<0)g.innerHTML=before;
-  const pose=t=>{const a=-180*t**1.7,tip=-180*t**.75,c=(tip-a)/(N-1);st.forEach((s,i)=>s.style.transform=`rotateY(${i?c:a}deg)`);
+  const pose=t=>{const a=180*t**1.7,tip=180*t**.75,c=(tip-a)/(N-1);st.forEach((s,i)=>s.style.transform=`rotateX(${i?c:a}deg)`);
     const k=Math.sin(Math.PI*t);leaf.style.setProperty('--k',(.13*k).toFixed(3));cast.style.opacity=.8*k};
-  pose(dir>0?0:1);$('page').append(cast,leaf);
+  pose(dir>0?0:1);$('gw').append(cast,leaf);
   let raf,t0;const end=()=>{cancelAnimationFrame(raf);leaf.remove();cast.remove();stop=null;draw()};stop=end;
   const step=n=>{t0??=n;const x=Math.min(1,(n-t0)/750),e=x<.5?2*x*x:1-(2-2*x)**2/2;pose(dir>0?e:1-e);x<1?raf=requestAnimationFrame(step):end()};
   raf=requestAnimationFrame(step);
 }
-// Page de journal : le mois est peint sur une surface souple (WebGL) qui s'enroule en biais, ondule et porte une ombre.
+// Page de calendrier à spirale : le mois est peint sur une feuille souple (WebGL), tenue par le haut.
+// Le bas se soulève, la feuille passe par-dessus les anneaux et retombe derrière le bloc.
 // Si WebGL manque, turnStrips prend le relais.
 function paint(dpr){
-  const g=$('grid'),o=g.getBoundingClientRect(),c=document.createElement('canvas'),x=c.getContext('2d');
+  const g=$('page'),o=g.getBoundingClientRect(),c=document.createElement('canvas'),x=c.getContext('2d');
   c.width=Math.round(o.width*dpr);c.height=Math.round(o.height*dpr);x.scale(c.width/o.width,c.height/o.height);x.textAlign='center';
-  const line=getComputedStyle(g).borderTopColor;
-  for(const e of[g,...g.querySelectorAll('.day,.day>span,.wd,.ico,.pays small')]){
-    const r=e.getBoundingClientRect();if(!r.width)continue;const s=getComputedStyle(e),X=r.left-o.left,Y0=r.top-o.top,q=parseFloat(s.borderTopLeftRadius)||0,rad=s.borderTopLeftRadius.endsWith('%')?r.width*q/100:q;
-    x.globalAlpha=+s.opacity;x.beginPath();x.roundRect(X,Y0,r.width,r.height,rad);x.fillStyle=s.backgroundColor;x.fill();
-    if(e===g){x.beginPath();x.roundRect(.5,.5,r.width-1,r.height-1,rad);x.strokeStyle=line;x.stroke()}
-    else if(e.matches('.ico')){const k=e.firstElementChild,im=k.tagName==='IMG'?pic(k.src):glyph(k),b=k.getBoundingClientRect();
-      if(im.complete&&im.naturalWidth){x.save();x.clip();x.drawImage(im,b.left-o.left,b.top-o.top,b.width,b.height);x.restore()}
-      if(k.tagName==='IMG'){x.strokeStyle=line;x.stroke()}}
-    else if(!e.matches('.day')){x.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;x.fillStyle=s.color;const m=x.measureText(e.textContent);
-      let tx=e.textContent;if(m.width>r.width+1){while(tx&&x.measureText(tx+'…').width>r.width)tx=tx.slice(0,-1);tx+='…'}
-      x.fillText(tx,X+r.width/2,Y0+r.height/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)}
+  const img=(im,b)=>{if(im.complete&&im.naturalWidth)x.drawImage(im,b.left-o.left,b.top-o.top,b.width,b.height)};
+  const line=getComputedStyle($('head')).borderBottomColor;
+  for(const e of[g,...g.querySelectorAll('.nav button,.nav svg,#mName span,.wd,.day>span,.ico,.bd')]){
+    const r=e.getBoundingClientRect();if(!r.width)continue;
+    if(e.tagName==='svg'){img(glyph(e),r);continue}
+    const s=getComputedStyle(e),X=r.left-o.left,Y0=r.top-o.top,q=parseFloat(s.borderTopLeftRadius)||0,rad=s.borderTopLeftRadius.endsWith('%')?r.width*q/100:Math.min(q,r.height/2);
+    x.save();x.beginPath();x.roundRect(X,Y0,r.width,r.height,rad);x.fillStyle=s.backgroundColor;
+    if(e.matches('.ico')){x.save();x.shadowColor='#0000002e';x.shadowBlur=6*dpr;x.shadowOffsetY=2*dpr;x.fill();x.restore();x.clip();
+      const k=e.firstElementChild;img(k.tagName==='IMG'?pic(k.src):glyph(k),k.getBoundingClientRect());x.restore();continue}
+    x.fill();const bw=e===g?1:parseFloat(s.borderTopWidth);
+    if(bw){x.beginPath();x.roundRect(X+bw/2,Y0+bw/2,r.width-bw,r.height-bw,rad-bw/2);x.lineWidth=bw;x.strokeStyle=e===g?line:s.borderTopColor;if(s.borderTopStyle==='dashed')x.setLineDash([2.5,2]);x.stroke()}
+    if(e!==g&&e.textContent){x.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;if('letterSpacing'in x&&s.letterSpacing!=='normal')x.letterSpacing=s.letterSpacing;x.fillStyle=s.color;const m=x.measureText(e.textContent);
+      x.fillText(e.textContent,X+r.width/2,Y0+r.height/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)}
+    x.restore();
   }
-  return c;
+  x.globalCompositeOperation='destination-out';for(const e of $('rings').children){const r=e.getBoundingClientRect();x.beginPath();x.roundRect(r.left-o.left-1,-8,r.width+2,r.bottom-o.top+9,5);x.fill()}
+  return Object.assign(c,{W:o.width,H:o.height});
 }
 let P=null;
 function paper(){
   if(P)return P;
   const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:true});if(!gl)throw Error('webgl');
-  const VS=`precision highp float;attribute vec2 a;uniform vec2 S,V;uniform float q,g,R,t,sh;varying vec2 u;varying vec3 n;varying float h;
-  vec3 f(vec2 p){vec2 c=p-S*.5,N=vec2(cos(g),sin(g)),T=vec2(-N.y,N.x);float d=dot(c,N)-q,s=dot(c,T);
-    float r=R*(1.+.16*sin(s/S.y*5.+t*5.));if(d<=0.)return vec3(c,0.);
-    float k=d/r;float e,z;
-    if(k<3.14159){e=r*sin(k);z=r*(1.-cos(k));}
-    else{float m=d-3.14159*r,w=m/S.x;e=-m;z=2.*r+r*.55*min(1.,m/r)*sin(w*6.-t*8.+s/S.y*2.5)*(.4+w);}
-    return vec3(N*(q+e)+T*s,max(z,0.));}
-  void main(){vec2 p=a*S;vec3 o=f(p),x=f(p+vec2(2.,0.))-o,y=f(p+vec2(0.,2.))-o;n=normalize(cross(x,y));u=a;h=o.z;
-    if(sh>0.){o.xy+=vec2(-.10,.16)*o.z*(.6+sh*.09);o.z=.4*sh;}
-    float w=1.-o.z/1500.;gl_Position=vec4(o.x/V.x*2.,-o.y/V.y*2.,-o.z/1000.*w,w);}`;
-  const FS=`precision highp float;uniform sampler2D m;uniform vec3 B;uniform vec2 S;uniform float sh;varying vec2 u;varying vec3 n;varying float h;
+  const VS=`precision highp float;attribute vec2 a;uniform vec2 S,V;uniform float O,t,sh;varying vec2 u;varying vec3 n;varying float h,hid;
+  float ss(float x){x=clamp(x,0.,1.);return x*x*(3.-2.*x);}
+  // angle de la feuille à la hauteur k (0 = anneaux, 1 = bas) : le bas part en premier, les anneaux suivent
+  float ang(float k,float T,float x){return 3.14159*(ss(T/.68*1.8-.8*(1.-k))+ss((T-.40)/.60*1.25-.25*(1.-k)))+.20*k*sin(k*6.-T*9.+x*2.5)*sin(3.14159*T);}
+  vec3 f(vec2 p){float x=p.x/S.x-.5,T=clamp(t+.07*x*sin(3.14159*t),0.,1.),y=0.,z=0.,d=p.y/24.;
+    for(int i=0;i<24;i++){float g=ang((float(i)+.5)/24.*p.y/S.y,T,x);y+=cos(g)*d;z+=sin(g)*d;}
+    if(T<.5)z=max(z,0.);return vec3(p.x-S.x*.5,y-S.y*.5,z);}
+  void main(){vec2 p=a*S;vec3 o=f(p),X=f(p+vec2(3.,0.))-o;float g=ang(a.y,clamp(t+.07*(a.x-.5)*sin(3.14159*t),0.,1.),a.x-.5);
+    n=normalize(cross(X,vec3(0.,cos(g),sin(g))));u=a;h=o.z;hid=t>.5?o.y*1500./(1500.-o.z)+S.y*.5:-1000.;
+    if(sh>0.){o.xy+=vec2(-.05,.14)*o.z*(.6+sh*.09);o.z=.4*sh;}
+    float w=1.-o.z/1500.;gl_Position=vec4(o.x/V.x*2.,-(o.y-O)/V.y*2.,-o.z/1000.*w,w);}`;
+  const FS=`precision highp float;uniform sampler2D m;uniform vec3 B;uniform vec2 S;uniform float sh;varying vec2 u;varying vec3 n;varying float h,hid;
   float H(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-  void main(){vec4 c=texture2D(m,u);if(sh>0.){gl_FragColor=vec4(0.,0.,0.,c.a*.04*smoothstep(0.,40.,h));return;}
+  void main(){if(hid>0.&&h<1.)discard;vec4 c=texture2D(m,u);if(sh>0.){gl_FragColor=vec4(0.,0.,0.,c.a*.04*smoothstep(0.,40.,h));return;}
     if(c.a<.01)discard;vec3 N=normalize(n);float up=abs(N.z);
-    float l=1.-.30*(1.-up)+.16*N.x*(1.-up);
-    vec3 k=c.rgb;if(N.z<0.){float fib=(H(floor(u*S*1.2))-.5)*.035;k=(mix(B,c.rgb/c.a,.2)+fib)*c.a;l=.97-.26*(1.-up)-.10*N.x;}
+    float l=1.-.30*(1.-up)+.14*N.y*(1.-up);
+    vec3 k=c.rgb;if(N.z<0.){float fib=(H(floor(u*S*1.2))-.5)*.035;k=(mix(B,c.rgb/c.a,.2)+fib)*c.a;l=.97-.26*(1.-up)-.10*N.y;}
     gl_FragColor=vec4(k*l,c.a);}`;
   const pr=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
   gl.linkProgram(pr);gl.useProgram(pr);
-  const NX=64,NY=48,v=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)for(const[a,b]of[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]])v.push((i+a)/NX,(j+b)/NY);
+  const NX=20,NY=64,v=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)for(const[a,b]of[[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]])v.push((i+a)/NX,(j+b)/NY);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
   const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,w]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,w);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const U={};for(const k of['S','V','q','g','R','t','sh','B'])U[k]=gl.getUniformLocation(pr,k);
+  const U={};for(const k of['S','V','O','t','sh','B'])U[k]=gl.getUniformLocation(pr,k);
   cv.id='paper';cv.addEventListener('webglcontextlost',()=>{P=null;stop?.()});
   return P={cv,gl,U,n:v.length/2};
 }
 function turn(dir,upd){
   stop?.();
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return upd();
-  const g=$('grid'),was=[Y,M],before=g.innerHTML;let pose,cv;
+  const g=$('grid'),pg=$('page'),was=[Y,M],before=g.innerHTML,title=$('mName').innerHTML;let pose,cv;
   try{
-    const p=paper(),{gl,U}=p,dpr=Math.min(devicePixelRatio||1,g.offsetWidth>430?2:2.5),W=g.offsetWidth,H=g.offsetHeight,wide=W>430,PX=wide?Math.max(90,Math.ceil(g.getBoundingClientRect().left)):90,PY=wide?280:90,CW=W+2*PX,CH=H+2*PY;cv=p.cv;
-    let tex;if(dir>0)tex=paint(dpr);upd();if(dir<0){tex=paint(dpr);g.innerHTML=before}
-    cv.width=CW*dpr;cv.height=CH*dpr;cv.style.cssText=`left:${-PX}px;top:${-PY}px;width:${CW}px;height:${CH}px`;
+    const p=paper(),{gl,U}=p,wide=pg.offsetWidth>430,dpr=Math.min(devicePixelRatio||1,wide?2:2.5);cv=p.cv;
+    let tex;if(dir>0)tex=paint(dpr);upd();if(dir<0){tex=paint(dpr);g.innerHTML=before;$('mName').innerHTML=title}
+    const{W,H}=tex,PX=wide?140:90,PT=Math.ceil(H*.95),PB=140,CW=W+2*PX,CH=H+PT+PB;
+    cv.width=CW*dpr;cv.height=CH*dpr;cv.style.cssText=`left:${-PX}px;top:${-PT}px;width:${CW}px;height:${CH}px`;
     gl.viewport(0,0,cv.width,cv.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);
-    gl.uniform2f(U.S,W,H);gl.uniform2f(U.V,CW,CH);
+    gl.uniform2f(U.S,W,H);gl.uniform2f(U.V,CW,CH);gl.uniform1f(U.O,(PB-PT)/2);
     const dark=/^(dark)$/.test(document.documentElement.dataset.theme||'')||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
     gl.uniform3fv(U.B,dark?[.19,.185,.175]:[.925,.91,.875]);
-    pose=t=>{const a=.62*(1-t)**1.3,R=Math.min(W,600)*(.11+.09*Math.sin(Math.PI*t)),half=W/2*Math.cos(a)+H/2*Math.sin(a);
-      gl.uniform1f(U.g,a);gl.uniform1f(U.R,R);gl.uniform1f(U.t,t);gl.uniform1f(U.q,half-t*(2*half+R*1.2+24));
+    pose=t=>{$('rings').style.zIndex=t*.8>.55?6:4;gl.uniform1f(U.t,t*.8); // au-delà de 0,8 la feuille est entièrement cachée
+
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       for(let i=0;i<8;i++){gl.uniform1f(U.sh,i);gl.drawArrays(gl.TRIANGLES,0,p.n)}};
     pose(dir>0?0:1);if(gl.getError())throw Error('gl');
   }catch(e){[Y,M]=was;draw();return turnStrips(dir,upd)}
   $('page').append(cv);
-  let raf,t0;const end=()=>{cancelAnimationFrame(raf);cv.remove();stop=null;draw()};stop=end;
-  const step=n=>{t0??=n;const x=Math.min(1,(n-t0)/1150),e=x*x*(3-2*x)*.75+x*.25;pose(dir>0?e:1-e);x<1?raf=requestAnimationFrame(step):end()};
+  let raf,t0;const end=()=>{cancelAnimationFrame(raf);cv.remove();$('rings').style.zIndex='';stop=null;draw()};stop=end;
+  const step=n=>{t0??=n;const x=Math.min(1,(n-t0)/1250),e=x*x*(3-2*x)*.75+x*.25;pose(dir>0?e:1-e);x<1?raf=requestAnimationFrame(step):end()};
   raf=requestAnimationFrame(step);
 }
 const goTo=(y,m)=>{const d=new Date(y,m,1),k=(d.getFullYear()-Y)*12+d.getMonth()-M;if(k)turn(Math.sign(k),()=>{Y=d.getFullYear();M=d.getMonth();draw()})};

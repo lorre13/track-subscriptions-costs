@@ -4,7 +4,7 @@ App web, pour mobile et ordinateur, qui permet de suivre ses abonnements mensuel
 
 - Total payé, total du mois (payé et à venir)
 - Portefeuille avec ajout hebdomadaire, ajouts ponctuels et solde estimé en fin de mois et d'année
-- Calendrier mensuel avec une icône par abonnement le jour du paiement, et page qui se tourne comme un journal
+- Calendrier mensuel avec une icône par abonnement le jour du paiement, sur un bloc à spirale dont la page se tourne vers le haut
 
 La mise en page s’adapte à la largeur : version ordinateur dès 860 px. Les flèches ← et → changent de mois.
 
