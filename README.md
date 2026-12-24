@@ -1,10 +1,12 @@
 # Mes abonnements
 
-App web au format mobile pour suivre ses abonnements mensuels, en CHF.
+App web, pour mobile et ordinateur, qui permet de suivre ses abonnements mensuels, en CHF.
 
 - Total payé, total du mois (payé et à venir)
 - Portefeuille avec ajout hebdomadaire, ajouts ponctuels et solde estimé en fin de mois et d'année
 - Calendrier mensuel avec une icône par abonnement le jour du paiement, et page qui se tourne comme un journal
+
+La mise en page s’adapte à la largeur : version ordinateur dès 860 px. Les flèches ← et → changent de mois.
 
 ## Lancer l'app
 

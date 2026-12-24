@@ -34,8 +34,8 @@ h1{font-size:16px;font-weight:600}
 .tag{border-radius:4px;padding:1px 8px;font-size:14px;background:light-dark(#dbeddb,#2b4636);color:light-dark(#1c3829,#d3ecdc)}
 .tag.y{background:light-dark(#fdecc8,#5a4322);color:light-dark(#402c1b,#fbe6c0)}
 </style>
-<header><h1>Mes abonnements</h1><div class="num" id="total">–</div><p class="lbl" id="totalLbl">Total payé</p></header>
-<section class="month" aria-live="polite"><p class="lbl" id="mLbl">Total du mois</p><div class="num" id="mTotal">–</div><p id="mSplit"></p></section>
+<header id="head"><h1>Mes abonnements</h1><div class="num" id="total">–</div><p class="lbl" id="totalLbl">Total payé</p></header>
+<section id="mon" class="month" aria-live="polite"><p class="lbl" id="mLbl">Total du mois</p><div class="num" id="mTotal">–</div><p id="mSplit"></p></section>
 
 <style>
 .month{margin-bottom:12px}
@@ -48,7 +48,7 @@ h1{font-size:16px;font-weight:600}
 .dep{display:flex;align-items:center;gap:8px}.dep span{flex:1;overflow-wrap:anywhere;font-size:15px}.dep small{display:block;font-size:14px;color:var(--soft)}.dep b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.dep button{width:44px;margin-right:-12px;padding:0;font-size:20px}
 #wal dl{margin:12px 0 0;border-top:1px solid var(--line)}
 #wal dl div{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
-#wal dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wal dd{margin:0;flex:none;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #wal dt{color:var(--soft);font-size:15px}
 .neg,#wWarn{color:var(--err)}#wWarn{font-size:15px;margin-top:10px}
 </style>
@@ -80,7 +80,7 @@ h1{font-size:16px;font-weight:600}
 #leaf .e>.f{border-radius:0 22px 22px 0}#leaf .e>.b{border-radius:22px 0 0 22px}
 #cast{border-radius:22px;position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:linear-gradient(90deg,#0004,#0000 85%)}
 </style>
-<section><div class="nav"><h2 id="mName"></h2><button class="quiet" id="today">Aujourd’hui</button><button class="quiet sq" id="prev" aria-label="Mois précédent">‹</button><button class="quiet sq" id="next" aria-label="Mois suivant">›</button></div><div id="page"><div id="grid" class="grid"></div></div></section>
+<section id="cal"><div class="nav"><h2 id="mName"></h2><button class="quiet" id="today">Aujourd’hui</button><button class="quiet sq" id="prev" aria-label="Mois précédent">‹</button><button class="quiet sq" id="next" aria-label="Mois suivant">›</button></div><div id="page"><div id="grid" class="grid"></div></div></section>
 
 <style>
 .lh{display:flex;align-items:center;justify-content:space-between;margin:30px 0 8px}
@@ -93,9 +93,25 @@ h1{font-size:16px;font-weight:600}
 input,select{width:100%;min-height:44px;font-size:16px;border:1px solid light-dark(#d3d2ce,#454545);border-radius:6px;background:var(--bg);padding:8px 10px}
 #msg{padding:14px 0;color:var(--soft);font-size:15px}
 </style>
-<section><div class="lh"><h2>Abonnements</h2><button class="main" id="add">Ajouter</button></div><div id="list"></div><p id="msg">Chargement…</p></section>
+<section id="abo"><div class="lh"><h2>Abonnements</h2><button class="main" id="add">Ajouter</button></div><div id="list"></div><p id="msg">Chargement…</p></section>
 </div>
 
+<style>
+.pays small{display:none}
+@media(min-width:860px){
+body{background:var(--bg)}
+.app{max-width:1280px;padding:32px 36px 48px;border:0;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(290px,27vw,350px);grid-template-rows:auto auto 1fr;grid-template-areas:"head mon wal" "cal cal wal" "cal cal abo";column-gap:28px;align-items:start}
+#head{grid-area:head}#mon{grid-area:mon;margin:0}#wal{grid-area:wal;margin:0}#cal{grid-area:cal;margin-top:22px}#abo{grid-area:abo}
+#total{font-size:clamp(42px,5vw,60px)}
+.nav h2{font-size:24px}
+.day{height:clamp(92px,calc((100vh - 330px)/6),124px);padding:6px}
+.pays button{align-content:center;gap:1px;overflow:hidden}.pays.one button:hover .ico{transform:translateY(-2px)}.pays .ico{transition:transform .15s}
+.pays .ico{width:min(100%,36px)}
+.pays.one small{display:block;max-width:100%;font-size:13px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.pays.one .nm{display:none}
+dialog{width:460px}}
+@media(min-width:1180px) and (min-height:760px){.day{height:clamp(108px,calc((100vh - 330px)/6),130px)}.pays.one .nm{display:block}.pays.one .pr{color:var(--soft)}}
+</style>
 <style>
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(406px,calc(100vw - 24px));padding:20px;max-height:92vh;overflow:auto}
 dialog::backdrop{background:#0f0f0f80}
@@ -226,7 +242,7 @@ function draw(){
   const off=(new Date(Y,M,1).getDay()+6)%7,n=new Date(Y,M+1,0).getDate();
   for(let i=0;i<42;i++){const d=i-off+1;if(d<1||d>n){h+=`<div class="day out" aria-hidden="true"><span>${new Date(Y,M,d).getDate()}</span></div>`;continue}
     const k=iso(Y,M,d),a=by[k]||[];
-    h+=`<div class="day${k===t?' now':''}"><span>${d}</span>${a.length?`<div class="pays">${a.map(s=>{const c=price(s,k),l=c==null?'montant à saisir':chf(c);return`<button data-id="${esc(s.id)}" title="${esc(s.name)}" aria-label="${esc(s.name)}, ${l}, le ${d}">${ico(s)}</button>`}).join('')}</div>`:''}</div>`}
+    h+=`<div class="day${k===t?' now':''}"><span>${d}</span>${a.length?`<div class="pays${a.length===1?' one':''}">${a.map(s=>{const c=price(s,k),l=c==null?'montant à saisir':chf(c);return`<button data-id="${esc(s.id)}" title="${esc(s.name)}" aria-label="${esc(s.name)}, ${l}, le ${d}">${ico(s)}<small class="nm">${esc(s.name)}</small><small class="pr">${c==null?'':(c/100).toFixed(2)}</small></button>`}).join('')}</div>`:''}</div>`}
   $('grid').innerHTML=h;warm();
   // Liste : on garde la saisie en cours et le focus
   const act=document.activeElement?.id,dr={};document.querySelectorAll('#list input').forEach(e=>dr[e.id]=e.value);
@@ -306,19 +322,20 @@ function paint(dpr){
   const g=$('grid'),o=g.getBoundingClientRect(),c=document.createElement('canvas'),x=c.getContext('2d');
   c.width=Math.round(o.width*dpr);c.height=Math.round(o.height*dpr);x.scale(c.width/o.width,c.height/o.height);x.textAlign='center';
   const line=getComputedStyle(g).borderTopColor;
-  for(const e of[g,...g.querySelectorAll('.day,.day>span,.wd,.ico')]){
-    const r=e.getBoundingClientRect(),s=getComputedStyle(e),X=r.left-o.left,Y0=r.top-o.top,q=parseFloat(s.borderTopLeftRadius)||0,rad=s.borderTopLeftRadius.endsWith('%')?r.width*q/100:q;
+  for(const e of[g,...g.querySelectorAll('.day,.day>span,.wd,.ico,.pays small')]){
+    const r=e.getBoundingClientRect();if(!r.width)continue;const s=getComputedStyle(e),X=r.left-o.left,Y0=r.top-o.top,q=parseFloat(s.borderTopLeftRadius)||0,rad=s.borderTopLeftRadius.endsWith('%')?r.width*q/100:q;
     x.globalAlpha=+s.opacity;x.beginPath();x.roundRect(X,Y0,r.width,r.height,rad);x.fillStyle=s.backgroundColor;x.fill();
     if(e===g){x.beginPath();x.roundRect(.5,.5,r.width-1,r.height-1,rad);x.strokeStyle=line;x.stroke()}
     else if(e.matches('.ico')){const k=e.firstElementChild,im=k.tagName==='IMG'?pic(k.src):glyph(k),b=k.getBoundingClientRect();
       if(im.complete&&im.naturalWidth){x.save();x.clip();x.drawImage(im,b.left-o.left,b.top-o.top,b.width,b.height);x.restore()}
       if(k.tagName==='IMG'){x.strokeStyle=line;x.stroke()}}
     else if(!e.matches('.day')){x.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;x.fillStyle=s.color;const m=x.measureText(e.textContent);
-      x.fillText(e.textContent,X+r.width/2,Y0+r.height/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)}
+      let tx=e.textContent;if(m.width>r.width+1){while(tx&&x.measureText(tx+'…').width>r.width)tx=tx.slice(0,-1);tx+='…'}
+      x.fillText(tx,X+r.width/2,Y0+r.height/2+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2)}
   }
   return c;
 }
-const PAD=90;let P=null;
+let P=null;
 function paper(){
   if(P)return P;
   const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{antialias:true,premultipliedAlpha:true});if(!gl)throw Error('webgl');
@@ -332,12 +349,12 @@ function paper(){
   void main(){vec2 p=a*S;vec3 o=f(p),x=f(p+vec2(2.,0.))-o,y=f(p+vec2(0.,2.))-o;n=normalize(cross(x,y));u=a;h=o.z;
     if(sh>0.){o.xy+=vec2(-.10,.16)*o.z*(.6+sh*.09);o.z=.4*sh;}
     float w=1.-o.z/1500.;gl_Position=vec4(o.x/V.x*2.,-o.y/V.y*2.,-o.z/1000.*w,w);}`;
-  const FS=`precision highp float;uniform sampler2D m;uniform vec3 B;uniform float sh;varying vec2 u;varying vec3 n;varying float h;
+  const FS=`precision highp float;uniform sampler2D m;uniform vec3 B;uniform vec2 S;uniform float sh;varying vec2 u;varying vec3 n;varying float h;
   float H(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   void main(){vec4 c=texture2D(m,u);if(sh>0.){gl_FragColor=vec4(0.,0.,0.,c.a*.04*smoothstep(0.,40.,h));return;}
     if(c.a<.01)discard;vec3 N=normalize(n);float up=abs(N.z);
     float l=1.-.30*(1.-up)+.16*N.x*(1.-up);
-    vec3 k=c.rgb;if(N.z<0.){float fib=(H(floor(u*vec2(420.,540.)))-.5)*.035;k=(mix(B,c.rgb/c.a,.2)+fib)*c.a;l=.97-.26*(1.-up)-.10*N.x;}
+    vec3 k=c.rgb;if(N.z<0.){float fib=(H(floor(u*S*1.2))-.5)*.035;k=(mix(B,c.rgb/c.a,.2)+fib)*c.a;l=.97-.26*(1.-up)-.10*N.x;}
     gl_FragColor=vec4(k*l,c.a);}`;
   const pr=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
   gl.linkProgram(pr);gl.useProgram(pr);
@@ -355,14 +372,14 @@ function turn(dir,upd){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return upd();
   const g=$('grid'),was=[Y,M],before=g.innerHTML;let pose,cv;
   try{
-    const p=paper(),{gl,U}=p,dpr=Math.min(devicePixelRatio||1,2.5),W=g.offsetWidth,H=g.offsetHeight,CW=W+2*PAD,CH=H+2*PAD;cv=p.cv;
+    const p=paper(),{gl,U}=p,dpr=Math.min(devicePixelRatio||1,g.offsetWidth>430?2:2.5),W=g.offsetWidth,H=g.offsetHeight,wide=W>430,PX=wide?Math.max(90,Math.ceil(g.getBoundingClientRect().left)):90,PY=wide?280:90,CW=W+2*PX,CH=H+2*PY;cv=p.cv;
     let tex;if(dir>0)tex=paint(dpr);upd();if(dir<0){tex=paint(dpr);g.innerHTML=before}
-    cv.width=CW*dpr;cv.height=CH*dpr;cv.style.cssText=`left:${-PAD}px;top:${-PAD}px;width:${CW}px;height:${CH}px`;
+    cv.width=CW*dpr;cv.height=CH*dpr;cv.style.cssText=`left:${-PX}px;top:${-PY}px;width:${CW}px;height:${CH}px`;
     gl.viewport(0,0,cv.width,cv.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);
     gl.uniform2f(U.S,W,H);gl.uniform2f(U.V,CW,CH);
     const dark=/^(dark)$/.test(document.documentElement.dataset.theme||'')||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
     gl.uniform3fv(U.B,dark?[.19,.185,.175]:[.925,.91,.875]);
-    pose=t=>{const a=.62*(1-t)**1.3,R=W*(.11+.09*Math.sin(Math.PI*t)),half=W/2*Math.cos(a)+H/2*Math.sin(a);
+    pose=t=>{const a=.62*(1-t)**1.3,R=Math.min(W,600)*(.11+.09*Math.sin(Math.PI*t)),half=W/2*Math.cos(a)+H/2*Math.sin(a);
       gl.uniform1f(U.g,a);gl.uniform1f(U.R,R);gl.uniform1f(U.t,t);gl.uniform1f(U.q,half-t*(2*half+R*1.2+24));
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       for(let i=0;i<8;i++){gl.uniform1f(U.sh,i);gl.drawArrays(gl.TRIANGLES,0,p.n)}};
@@ -377,6 +394,8 @@ const goTo=(y,m)=>{const d=new Date(y,m,1),k=(d.getFullYear()-Y)*12+d.getMonth()
 const go=n=>goTo(Y,M+n);
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('today').onclick=()=>{const d=new Date;goTo(d.getFullYear(),d.getMonth())};
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.closest?.('input,select,textarea'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});
 let tx=null,ty;
 $('page').addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
 $('page').addEventListener('touchend',e=>{if(tx==null)return;const c=e.changedTouches[0],x=c.clientX-tx;tx=null;if(Math.abs(x)>45&&Math.abs(x)>1.5*Math.abs(c.clientY-ty)){e.preventDefault();go(x<0?1:-1)}});
